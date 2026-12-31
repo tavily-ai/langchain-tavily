@@ -17,6 +17,10 @@ from pydantic import BaseModel, ConfigDict, SecretStr, model_validator
 TAVILY_API_URL: str = "https://api.tavily.com"
 
 
+def _get_base_url(api_base_url: Optional[str]) -> str:
+    return (api_base_url or TAVILY_API_URL).rstrip("/")
+
+
 class TavilySearchAPIWrapper(BaseModel):
     """Wrapper for Tavily Search API."""
 
@@ -90,7 +94,7 @@ class TavilySearchAPIWrapper(BaseModel):
             "Content-Type": "application/json",
             "X-Client-Source": "langchain-tavily",
         }
-        base_url = self.api_base_url or TAVILY_API_URL
+        base_url = _get_base_url(self.api_base_url)
         response = requests.post(
             # type: ignore
             f"{base_url}/search",
@@ -161,7 +165,7 @@ class TavilySearchAPIWrapper(BaseModel):
                 "Content-Type": "application/json",
                 "X-Client-Source": "langchain-tavily",
             }
-            base_url = self.api_base_url or TAVILY_API_URL
+            base_url = _get_base_url(self.api_base_url)
             async with aiohttp.ClientSession() as session:
                 async with session.post(
                     f"{base_url}/search", json=params, headers=headers
@@ -231,7 +235,7 @@ class TavilyExtractAPIWrapper(BaseModel):
             "X-Client-Source": "langchain-tavily",
         }
 
-        base_url = self.api_base_url or TAVILY_API_URL
+        base_url = _get_base_url(self.api_base_url)
         response = requests.post(
             # type: ignore
             f"{base_url}/extract",
@@ -284,7 +288,7 @@ class TavilyExtractAPIWrapper(BaseModel):
                 "X-Client-Source": "langchain-tavily",
             }
 
-            base_url = self.api_base_url or TAVILY_API_URL
+            base_url = _get_base_url(self.api_base_url)
             async with aiohttp.ClientSession() as session:
                 async with session.post(
                     f"{base_url}/extract", json=params, headers=headers
@@ -386,7 +390,7 @@ class TavilyCrawlAPIWrapper(BaseModel):
             "X-Client-Source": "langchain-tavily",
         }
 
-        base_url = self.api_base_url or TAVILY_API_URL
+        base_url = _get_base_url(self.api_base_url)
         response = requests.post(
             # type: ignore
             f"{base_url}/crawl",
@@ -471,7 +475,7 @@ class TavilyCrawlAPIWrapper(BaseModel):
                 "X-Client-Source": "langchain-tavily",
             }
 
-            base_url = self.api_base_url or TAVILY_API_URL
+            base_url = _get_base_url(self.api_base_url)
             async with aiohttp.ClientSession() as session:
                 async with session.post(
                     f"{base_url}/crawl", json=params, headers=headers
@@ -563,7 +567,7 @@ class TavilyMapAPIWrapper(BaseModel):
             "X-Client-Source": "langchain-tavily",
         }
 
-        base_url = self.api_base_url or TAVILY_API_URL
+        base_url = _get_base_url(self.api_base_url)
         response = requests.post(
             # type: ignore
             f"{base_url}/map",
@@ -637,7 +641,7 @@ class TavilyMapAPIWrapper(BaseModel):
                 "Content-Type": "application/json",
                 "X-Client-Source": "langchain-tavily",
             }
-            base_url = self.api_base_url or TAVILY_API_URL
+            base_url = _get_base_url(self.api_base_url)
             async with aiohttp.ClientSession() as session:
                 async with session.post(
                     f"{base_url}/map", json=params, headers=headers
@@ -700,7 +704,7 @@ class TavilyResearchAPIWrapper(BaseModel):
             "Content-Type": "application/json",
             "X-Client-Source": "langchain-tavily",
         }
-        base_url = self.api_base_url or TAVILY_API_URL
+        base_url = _get_base_url(self.api_base_url)
         
         if stream:
             response = requests.post(
@@ -770,7 +774,7 @@ class TavilyResearchAPIWrapper(BaseModel):
             "X-Client-Source": "langchain-tavily",
         }
 
-        base_url = self.api_base_url or TAVILY_API_URL
+        base_url = _get_base_url(self.api_base_url)
         
         if stream is True:
             timeout = ClientTimeout(total=None)
@@ -819,7 +823,7 @@ class TavilyResearchAPIWrapper(BaseModel):
             "Content-Type": "application/json",
             "X-Client-Source": "langchain-tavily",
         }
-        base_url = self.api_base_url or TAVILY_API_URL
+        base_url = _get_base_url(self.api_base_url)
         response = requests.get(
             # type: ignore
             f"{base_url}/research/{request_id}",
@@ -843,7 +847,7 @@ class TavilyResearchAPIWrapper(BaseModel):
             "Content-Type": "application/json",
             "X-Client-Source": "langchain-tavily",
         }
-        base_url = self.api_base_url or TAVILY_API_URL
+        base_url = _get_base_url(self.api_base_url)
         async with aiohttp.ClientSession() as session:
             async with session.get(
                 f"{base_url}/research/{request_id}", headers=headers
